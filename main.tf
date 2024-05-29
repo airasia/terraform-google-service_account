@@ -23,4 +23,12 @@ resource "google_project_iam_member" "project_roles" {
   project  = data.google_client_config.google_client.project
   role     = each.value
   member   = "serviceAccount:${google_service_account.service_account.email}"
+  dynamic "condition" {
+    for_each = contains(keys(var.conditions), each.value) ? [lookup(var.conditions, each.value)] : []
+    content {
+      title       = condition.value.title
+      description = condition.value.title
+      expression  = condition.value.expression
+    }
+  }
 }

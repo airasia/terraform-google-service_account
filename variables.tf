@@ -42,3 +42,12 @@ variable "account_id" {
   type        = string
   default     = ""
 }
+
+variable "conditions" {
+  description = "IAM roles conditions to be added to the service account. See https://cloud.google.com/iam/docs/conditions-overview"
+  type = map(object({
+    title      = string
+    expression = string
+  }))
+  default = {}
+}
