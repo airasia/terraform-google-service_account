@@ -42,3 +42,9 @@ variable "account_id" {
   type        = string
   default     = ""
 }
+
+variable "disabled" {
+  description = "Whether to disable the service account."
+  type        = bool
+  default     = false
+}

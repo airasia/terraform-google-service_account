@@ -16,6 +16,7 @@ resource "google_service_account" "service_account" {
   account_id   = var.account_id != "" ? var.account_id : local.full_account_id
   display_name = local.full_display_name
   description  = var.description
+  disabled     = var.disabled
 }
 
 resource "google_project_iam_member" "project_roles" {
